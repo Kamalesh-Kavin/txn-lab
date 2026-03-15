@@ -1,0 +1,27 @@
+[project]
+name = "txn-lab"
+version = "0.1.0"
+description = "ACID Transactions Explorer — demonstrate isolation level anomalies live"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "asyncpg",
+    "fastapi",
+    "pydantic",
+    "python-dotenv",
+    "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = [
+    "asgi-lifespan>=2.1.0",
+    "httpx>=0.28.1",
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
